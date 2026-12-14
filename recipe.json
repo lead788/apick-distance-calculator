@@ -1,0 +1,70 @@
+{
+  "id": "apick-distance-calculator",
+  "bin": "distance-calculator",
+  "title": "경로 거리·면적 계산기",
+  "description": "경도,위도 좌표열로 총 거리·둘레·면적(㎡·평)을 계산합니다. 현장 측량 메모 정리에 씁니다.",
+  "usage": "<좌표 파일|-> --mode polygon",
+  "input": {
+    "type": "text",
+    "normalize": "text"
+  },
+  "options": [
+    {
+      "name": "mode",
+      "help": "line(경로) 또는 polygon(면적)",
+      "default": "polygon",
+      "choices": [
+        "line",
+        "polygon"
+      ]
+    },
+    {
+      "name": "unit",
+      "help": "거리 단위",
+      "default": "m"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/geo_measure",
+      "params": {
+        "coordinates": "{input}",
+        "mode": "{opt.mode}",
+        "unit": "{opt.unit}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "모드",
+      "path": [
+        "mode"
+      ]
+    },
+    {
+      "name": "총 거리(m)",
+      "path": [
+        "totalDistanceM"
+      ]
+    },
+    {
+      "name": "둘레(m)",
+      "path": [
+        "perimeterM"
+      ]
+    },
+    {
+      "name": "면적(㎡)",
+      "path": [
+        "area.m2"
+      ]
+    },
+    {
+      "name": "면적(평)",
+      "path": [
+        "area.pyeong"
+      ]
+    }
+  ]
+}

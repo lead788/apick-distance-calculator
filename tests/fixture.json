@@ -1,0 +1,43 @@
+{
+  "sampleKind": "text",
+  "sampleFile": "sample.txt",
+  "sampleText": "127.0249,37.4977\n127.0300,37.5010\n127.0275,37.5036\n",
+  "sampleOptions": {
+    "mode": "polygon"
+  },
+  "mock": {
+    "/rest/geo_measure": {
+      "mode": "polygon",
+      "totalDistanceM": 1135.6,
+      "perimeterM": 1790.9,
+      "area": {
+        "m2": 113452.09,
+        "pyeong": 34319.26
+      },
+      "cost": 10
+    }
+  },
+  "expect": {
+    "모드": "polygon",
+    "면적(㎡)": 113452.09
+  },
+  "expectedRows": [
+    {
+      "입력값": "127.0249,37.4977 127.0300,37.5",
+      "모드": "polygon",
+      "총 거리(m)": 1135.6,
+      "둘레(m)": 1790.9,
+      "면적(㎡)": 113452.09,
+      "면적(평)": 34319.26,
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/geo_measure"
+  ],
+  "expectedFirstParams": {
+    "coordinates": "127.0249,37.4977\n127.0300,37.5010\n127.0275,37.5036\n",
+    "mode": "polygon",
+    "unit": "m"
+  }
+}
